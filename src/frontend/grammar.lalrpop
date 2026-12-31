@@ -65,6 +65,7 @@ pub Statement: Stmt = {
     <expr: Expression> ";" => Stmt::SideEffect { expr },
     "if" "(" <cond: Cond> ")" <block: Block> => Stmt::If { cond, block },
     "while" "(" <cond: Cond> ")" <block: Block> => Stmt::While { cond, block },
+    "__URCL__" "(" <code: String> ")" ";" => Stmt::URCL { code },
 };
 
 pub Cond: Cond = {

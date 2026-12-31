@@ -1,4 +1,4 @@
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 #[allow(unused)]
 pub enum Stmt {
     Declare {
@@ -30,9 +30,12 @@ pub enum Stmt {
         cond: Cond,
         block: Block,
     },
+    URCL {
+        code: String,
+    },
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 #[allow(unused)]
 pub struct Fn {
     pub name: Ident,
@@ -41,7 +44,7 @@ pub struct Fn {
     pub block: Block,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 #[allow(unused)]
 pub enum Expr {
     Add(Box<Expr>, Box<Expr>),
@@ -54,7 +57,7 @@ pub enum Expr {
     String(String),
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 #[allow(unused)]
 pub enum Cond {
     And(Box<Cond>, Box<Cond>),
@@ -68,7 +71,7 @@ pub enum Cond {
     Gte(Box<Expr>, Box<Expr>),
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 #[repr(transparent)]
 pub struct Block {
     pub stmts: Vec<Stmt>,

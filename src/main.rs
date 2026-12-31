@@ -1,3 +1,4 @@
+mod backend;
 mod frontend;
 
 fn main() {
@@ -8,13 +9,19 @@ fn main() {
         }
 
         fn main() {
-            let a: i32 = 1;
-            let b: i32 = 1;
-            let c: i32 = add(a, b);
-            output(c);
+            let x: i32 = 5;
+            let y: i32 = add(x, 1);
+            output(x);
+        }
+
+        fn output(num: i32) {
+            __URCL__(\"LLOD R1 SP 0\nOUT %NUMB R1\");
         }
         ",
-    );
+    )
+    .unwrap();
 
-    println!("{:#?}", program.unwrap());
+    let compiled = backend::compile_program(program).unwrap();
+
+    println!("{}", compiled);
 }
